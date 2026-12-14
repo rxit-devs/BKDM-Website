@@ -1,0 +1,280 @@
+/* ==========================================================
+   BKDM – Bharat Kisan Direct Market
+   Stylesheet (plain CSS, no libraries, no external fonts)
+   ========================================================== */
+
+/* ---------- 1. Colour palette and basic settings ---------- */
+:root {
+  --dark-green: #164B35;
+  --green: #287A4B;
+  --fresh-green: #67A96B;
+  --light-green: #EAF4E8;
+  --cream: #F8FAF3;
+  --white: #FFFFFF;
+  --text: #24352A;
+  --text-soft: #66756A;
+  --border: #DCE7DA;
+  --download: #287A4B;
+  --download-hover: #1D623A;
+
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(22, 75, 53, 0.07);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px; /* keeps headings below the sticky navbar */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--green); }
+
+h1, h2, h3 { font-family: var(--font-head); color: var(--dark-green); line-height: 1.2; margin: 0 0 0.6em; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.5rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+h3 { font-size: 1.2rem; }
+p  { margin: 0 0 1em; }
+
+:focus-visible { outline: 3px solid var(--fresh-green); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+.narrow    { width: min(760px, 100% - 2.5rem); }
+.center    { text-align: center; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--dark-green); color: var(--white); padding: 0.6rem 1rem; z-index: 200;
+}
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+/* ---------- 2. Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px; padding: 0.7rem 1.6rem;
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  border-radius: 999px; border: 2px solid transparent;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s, border-color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--green); color: var(--white); }
+.btn-primary:hover { background: var(--download-hover); }
+.btn-outline { background: transparent; color: var(--dark-green); border-color: var(--dark-green); }
+.btn-outline:hover { background: var(--dark-green); color: var(--white); }
+
+/* ---------- 3. Navigation ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white); border-bottom: 1px solid var(--border);
+}
+.nav-bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+
+.brand {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-family: var(--font-head); font-size: 1.35rem; font-weight: 700;
+  color: var(--dark-green); text-decoration: none;
+}
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+
+.site-nav { display: flex; gap: 0.4rem; }
+.site-nav a {
+  padding: 0.5rem 0.95rem; border-radius: 999px;
+  color: var(--text); text-decoration: none; font-weight: 500; font-size: 0.98rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+.site-nav a:hover { background: var(--light-green); color: var(--dark-green); }
+.site-nav a.active { background: var(--light-green); color: var(--dark-green); }
+
+.nav-toggle {
+  display: none; width: 46px; height: 46px; padding: 0;
+  background: none; border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.nav-toggle span {
+  display: block; width: 22px; height: 2px; background: var(--dark-green);
+  transition: transform 0.25s, opacity 0.25s;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 4. Hero ---------- */
+.hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0; background: linear-gradient(180deg, var(--light-green) 0%, var(--cream) 100%); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
+
+.hero-label {
+  display: inline-block; margin-bottom: 1.1rem; padding: 0.3rem 0.9rem;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--dark-green); background: var(--white); border: 1px solid var(--border); border-radius: 999px;
+}
+.hero-intro { font-size: 1.15rem; color: var(--text-soft); max-width: 36em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+
+.hero-logo { display: flex; justify-content: center; }
+.logo-tile {
+  width: min(340px, 100%); aspect-ratio: 1 / 1;
+  border-radius: 32px; overflow: hidden; background: #000;
+  box-shadow: 0 10px 30px rgba(22, 75, 53, 0.25);
+}
+.logo-tile img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 5. Generic sections ---------- */
+.section { padding: clamp(3rem, 7vw, 5rem) 0; }
+.section-white { background: var(--white); }
+.section-green { background: var(--light-green); }
+
+.highlight {
+  margin-top: 1.6rem; padding: 1rem 1.3rem;
+  font-family: var(--font-head); font-size: 1.2rem; font-style: italic; color: var(--dark-green);
+  background: var(--light-green); border-left: 5px solid var(--fresh-green); border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* ---------- 6. Cards ---------- */
+.card-grid { display: grid; gap: 1.4rem; margin-top: 2.2rem; }
+.card-grid.three { grid-template-columns: repeat(3, 1fr); }
+.card-grid.features { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  padding: 1.8rem 1.5rem; background: var(--white);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(22, 75, 53, 0.12); }
+.card p { margin: 0; color: var(--text-soft); font-size: 1rem; }
+.card.small { padding: 1.4rem 1.3rem; }
+.card.small h3 { font-size: 1.1rem; margin-bottom: 0.4em; }
+
+.icon-circle {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 1rem;
+  color: var(--white); background: var(--green); border-radius: 50%;
+}
+.f-icon { color: var(--green); margin-bottom: 0.7rem; }
+
+/* ---------- 7. Download box ---------- */
+.download-box {
+  max-width: 760px; margin: 0 auto; padding: clamp(2rem, 5vw, 3.2rem) clamp(1.2rem, 4vw, 3rem);
+  text-align: center; color: var(--white);
+  background: var(--dark-green); border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(22, 75, 53, 0.28);
+}
+.download-box h2 { color: var(--white); }
+.download-desc { color: #D6E8D5; max-width: 32em; margin-inline: auto; }
+
+.btn-download {
+  margin-top: 0.8rem; min-height: 60px; padding: 0.9rem 2.4rem;
+  font-size: 1.2rem; color: var(--white); background: var(--download);
+  border: 2px solid var(--fresh-green);
+}
+.btn-download:hover { background: var(--download-hover); }
+.btn-download:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+.download-status { min-height: 1.6em; margin: 1rem 0 0; font-weight: 600; }
+.download-status.ok    { color: #BFE8BF; }
+.download-status.error { color: #FFD9D2; background: rgba(160, 40, 25, 0.35); padding: 0.7rem 1rem; border-radius: 10px; }
+
+.download-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 2.2rem;
+  margin: 1.4rem 0 0; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.download-meta div { text-align: center; }
+.download-meta dt { font-size: 0.85rem; color: #BFD8BF; }
+.download-meta dd { margin: 0; font-weight: 700; }
+
+.download-note { margin: 1.4rem auto 0; max-width: 34em; font-size: 0.93rem; color: #D6E8D5; }
+
+/* ---------- 8. Trust box ---------- */
+.trust-box {
+  display: flex; gap: 1.4rem; align-items: flex-start;
+  padding: clamp(1.4rem, 4vw, 2.2rem); background: var(--light-green);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.trust-icon { flex: none; color: var(--green); margin-top: 0.2rem; }
+.trust-box p:last-child { margin-bottom: 0; }
+.fingerprint { font-size: 0.9rem; color: var(--text-soft); }
+.fingerprint code {
+  display: inline-block; margin-top: 0.3rem; padding: 0.3rem 0.5rem;
+  font-size: 0.8rem; line-height: 1.4; color: var(--text);
+  background: var(--white); border: 1px solid var(--border); border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 9. Creator ---------- */
+.creator-name { margin-bottom: 0.1em; font-size: 1.6rem; }
+.creator-role { color: var(--green); font-weight: 600; }
+
+/* ---------- 10. Technology ---------- */
+.tech-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.tech-list li {
+  padding: 1.2rem 1.3rem; background: var(--white);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.tech-list strong { display: block; color: var(--dark-green); font-family: var(--font-head); font-size: 1.15rem; }
+.tech-list span { color: var(--text-soft); font-size: 0.98rem; }
+
+/* ---------- 11. Footer ---------- */
+.site-footer { padding: 3rem 0 1.5rem; color: #D6E8D5; background: var(--dark-green); }
+.site-footer p { margin: 0.5rem 0 0; }
+.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+.brand-light { color: var(--white); font-size: 1.15rem; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; align-content: flex-start; }
+.footer-nav a { color: #D6E8D5; text-decoration: none; }
+.footer-nav a:hover { color: var(--white); text-decoration: underline; }
+.copyright {
+  width: min(1100px, 100% - 2.5rem); margin: 2rem auto 0 !important; padding-top: 1.2rem;
+  font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- 12. Fade-in when scrolled into view ---------- */
+/* Content stays visible if JavaScript is unavailable (the .js class is added by index.html). */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- 13. Responsive layout ---------- */
+@media (max-width: 900px) {
+  .card-grid.three, .card-grid.features { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 1rem; }
+
+  .nav-toggle { display: flex; }
+  .site-nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; gap: 0; padding: 0.5rem 1.25rem 1rem;
+    background: var(--white); border-bottom: 1px solid var(--border);
+  }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 0.9rem 0.5rem; border-radius: 8px; }
+
+  .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-logo { order: -1; }
+  .logo-tile { width: 180px; border-radius: 24px; }
+  .hero-actions .btn { flex: 1 1 100%; }
+
+  .card-grid.three, .card-grid.features, .tech-list { grid-template-columns: 1fr; }
+  .trust-box { flex-direction: column; gap: 0.6rem; }
+  .btn-download { width: 100%; padding-inline: 1rem; }
+  .footer-grid { flex-direction: column; }
+}
+
+/* ---------- 14. Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
